@@ -6,7 +6,9 @@
 <title>Nuno Dinis Cortiços — Professor @ FA.ULisboa · Researcher @ CIAUD</title>
 <meta name="description" content="Nuno Dinis Cortiços — Professor at the Lisbon School of Architecture, Universidade de Lisboa (FA.ULisboa), and Researcher at CIAUD. Building science, energy efficiency, AI in building performance, conservation and rehabilitation.">
 <link rel="icon" type="image/jpeg" href="images/portrait.jpg">
-<link rel="apple-touch-icon" href="images/portrait.jpg">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#2b3247">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Roboto:wght@300;400;500&display=swap" rel="stylesheet">
@@ -1043,6 +1045,16 @@ initFullListToggle('fullPartnersToggle','fullPartnersList','Full List (17)');
   document.addEventListener('keydown',e=>{
     if(e.key==='Escape'&&panel.classList.contains('open'))closePanel();
   });
+})();
+</script>
+<button id="install-app" type="button" hidden style="position:fixed;left:18px;bottom:18px;z-index:200;background:#14bdee;color:#fff;border:0;border-radius:24px;padding:11px 20px;font:500 13px Poppins,sans-serif;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.25)">Install app</button>
+<script>
+if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js');
+(function () {
+  var btn = document.getElementById('install-app'), prompt;
+  addEventListener('beforeinstallprompt', function (e) { e.preventDefault(); prompt = e; btn.hidden = false; });
+  btn.addEventListener('click', function () { prompt.prompt(); btn.hidden = true; });
+  addEventListener('appinstalled', function () { btn.hidden = true; });
 })();
 </script>
 </body>
