@@ -1,5 +1,5 @@
 // Network first, so site updates show at once; the cache is the offline fallback.
-const CACHE = 'prof-v1';
+const CACHE = 'prof-v2';
 const FILES = ['./', 'manifest.webmanifest', 'images/portrait.jpg', 'images/whatsapp-qr.png', 'icons/icon-192.png'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)));
